@@ -1,0 +1,218 @@
+.upload-panel{
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  transition: all 0.3s ease;
+}
+
+.theme-dark .upload-panel{
+  background: rgba(30, 41, 59, 0.95);
+}
+
+.upload-panel:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.upload-panel h2 {
+  margin: 0 0 24px 0;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.upload-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.upload-input {
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: rgba(255, 255, 255, 0.8);
+  color: #1f2937;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.theme-dark .upload-input{
+  background: rgba(30, 41, 59, 0.8);
+  color: var(--text);
+}
+
+.upload-input:focus{
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  transform: translateY(-2px);
+}
+
+.upload-input::placeholder{
+  color: var(--muted);
+}
+
+.upload-input[type="file"]{
+  padding: 12px;
+  cursor: pointer;
+  position: relative;
+}
+
+.upload-input[type="file"]::-webkit-file-upload-button{
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  margin-right: 12px;
+  transition: all 0.3s ease;
+}
+
+.upload-input[type="file"]::-webkit-file-upload-button:hover{
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn {
+  padding: 16px 32px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  width: 100%;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before{
+  left: 100%;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--muted);
+  box-shadow: none;
+  transform: none;
+}
+
+.btn:disabled::before{
+  display: none;
+}
+
+.status {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 500;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--accent);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.existing-files{
+  margin-top: 24px;
+  padding: 20px;
+  background: rgba(79, 70, 229, 0.05);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  border-radius: 12px;
+}
+
+.existing-files strong{
+  color: var(--primary);
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.existing-files ul{
+  margin: 0;
+  padding-left: 20px;
+  list-style-type: none;
+}
+
+.existing-files li{
+  padding: 8px 0;
+  color: var(--text);
+  position: relative;
+  font-size: 0.9rem;
+}
+
+.existing-files li::before{
+  content: "📄";
+  margin-right: 8px;
+}
+
+@media (max-width: 768px){
+  .upload-panel{
+    max-width: 90vw;
+    padding: 24px 20px;
+    margin: 20px auto;
+  }
+  
+  .upload-controls{
+    gap: 16px;
+  }
+  
+  .upload-input{
+    padding: 14px 16px;
+  }
+  
+  .btn{
+    padding: 14px 24px;
+  }
+}
